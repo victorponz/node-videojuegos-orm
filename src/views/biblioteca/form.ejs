@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+
+<h1><%= entrada.juego.titulo %></h1>
+<%- include('../partials/errors') %>
+
+<form action="/biblioteca/<%= entrada.id %>/edit" method="post" class="form" novalidate>
+  <div class="form-row">
+    <label>
+      Estado
+      <select name="estado">
+        <% estados.forEach((e) => { %>
+          <option value="<%= e %>" <%= e === entrada.estado ? 'selected' : '' %>><%= e %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>
+      Nota (1-10)
+      <input type="number" name="nota" value="<%= entrada.nota ?? '' %>" min="1" max="10">
+    </label>
+    <label>
+      Horas jugadas
+      <input type="number" name="horas" value="<%= entrada.horas ?? 0 %>" min="0">
+    </label>
+  </div>
+  <label>
+    Reseña <small class="muted">(la verán los demás usuarios en la ficha del juego)</small>
+    <textarea name="resena" rows="5" maxlength="2000"><%= entrada.resena ?? '' %></textarea>
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="/biblioteca" class="btn">Cancelar</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

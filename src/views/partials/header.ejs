@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · GameShelf</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/juegos" class="brand">🎮 GameShelf</a>
+    <nav class="nav">
+      <% if (locals.user) { %>
+        <a href="/juegos" class="btn">Catálogo</a>
+        <a href="/biblioteca" class="btn">Mi biblioteca</a>
+        <a href="/ranking" class="btn">Ranking</a>
+        <% if (isAdmin) { %>
+          <a href="/generos" class="btn">Géneros</a>
+          <a href="/plataformas" class="btn">Plataformas</a>
+        <% } %>
+        <span class="muted">Hola, <strong><%= user.name %></strong><% if (isAdmin) { %> <span class="badge">admin</span><% } %></span>
+        <form action="/logout" method="post">
+          <button type="submit" class="btn">Cerrar sesión</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn">Iniciar sesión</a>
+        <a href="/register" class="btn btn-primary">Crear cuenta</a>
+      <% } %>
+    </nav>
+  </header>
+  <main class="container">

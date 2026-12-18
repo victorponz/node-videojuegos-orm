@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Plataformas</h1>
+  <a href="/plataformas/new" class="btn btn-primary">+ Nueva plataforma</a>
+</div>
+
+<% if (message) { %><p class="alert alert-success"><%= message %></p><% } %>
+
+<% if (plataformas.length === 0) { %>
+  <p class="empty">Todavía no hay plataformas.</p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Juegos</th><th></th></tr></thead>
+    <tbody>
+      <% plataformas.forEach((p) => { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><%= p.nombre %></td>
+          <td><a href="/juegos?plataforma=<%= p.id %>"><%= p.numJuegos %></a></td>
+          <td><div class="actions">
+            <a href="/plataformas/<%= p.id %>/edit" class="btn">Editar</a>
+            <form action="/plataformas/<%= p.id %>/delete" method="post"
+                  onsubmit="return confirm('¿Eliminar <%= p.nombre.replace(/'/g, '') %>? Los juegos no se borran, solo pierden esta plataforma.')">
+              <button type="submit" class="btn btn-danger">Eliminar</button>
+            </form>
+          </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

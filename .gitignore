@@ -1,0 +1,4 @@
+node_modules/
+*.sqlite
+src/public/uploads/*
+!src/public/uploads/.gitkeep

@@ -1,0 +1,14 @@
+baseURL = 'https://victorponz.github.io/node-videojuegos-orm/'
+languageCode = 'es-es'
+title = 'Node.js - Mi colección de videojuegos paso a paso'
+theme = 'victor'
+enableGitInfo = true
+linenos = true
+pygmentsCodeFences = true
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+[params]
+  GitHubURL = 'https://github.com/victorponz/node-videojuegos-orm'
+  baseDir = 'node-videojuegos-orm'
+  subtitle= 'Aprende relaciones N:M, agregados y subida de ficheros con Express, TypeORM y EJS'

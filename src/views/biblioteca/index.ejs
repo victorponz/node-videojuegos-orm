@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Mi biblioteca</h1>
+  <a href="/juegos" class="btn btn-primary">+ Añadir juegos</a>
+</div>
+
+<% if (message) { %><p class="alert alert-success"><%= message %></p><% } %>
+
+<div class="tiles">
+  <div class="tile"><span class="tile-num"><%= resumen.total %></span><span class="muted">juegos</span></div>
+  <div class="tile"><span class="tile-num"><%= resumen.horas %></span><span class="muted">horas jugadas</span></div>
+  <% estados.forEach((e) => { %>
+    <a class="tile <%= estado === e ? 'tile-active' : '' %>" href="/biblioteca?estado=<%= e %>">
+      <span class="tile-num"><%= resumen.porEstado[e] %></span><span class="muted"><%= e %></span>
+    </a>
+  <% }) %>
+</div>
+
+<% if (estado) { %><p><a href="/biblioteca">← Ver todos</a></p><% } %>
+
+<% if (entradas.length === 0) { %>
+  <p class="empty">
+    <%= estado ? `No tienes juegos en estado «${estado}».` : 'Tu biblioteca está vacía. Busca juegos en el catálogo y añádelos.' %>
+  </p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>Juego</th><th>Estado</th><th>Nota</th><th>Horas</th><th></th></tr></thead>
+    <tbody>
+      <% entradas.forEach((e) => { %>
+        <tr>
+          <td>
+            <a href="/juegos/<%= e.juego.id %>"><strong><%= e.juego.titulo %></strong></a><br>
+            <span class="muted"><%= e.juego.genero?.nombre ?? 'Sin género' %></span>
+          </td>
+          <td><%- include('../partials/estado', { estado: e.estado }) %></td>
+          <td><%= e.nota ?? '—' %></td>
+          <td><%= e.horas %></td>
+          <td><div class="actions">
+            <a href="/biblioteca/<%= e.id %>/edit" class="btn">Editar</a>
+            <form action="/biblioteca/<%= e.id %>/delete" method="post"
+                  onsubmit="return confirm('¿Quitar <%= e.juego.titulo.replace(/'/g, '') %> de tu biblioteca?')">
+              <button type="submit" class="btn btn-danger">Quitar</button>
+            </form>
+          </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

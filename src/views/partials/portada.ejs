@@ -1,0 +1,6 @@
+<% if (juego.portada) { %>
+  <img class="cover" src="/uploads/<%= juego.portada %>" alt="Portada de <%= juego.titulo %>">
+<% } else { %>
+  <%# Sin portada: recuadro con la inicial y un color que depende del id del juego %>
+  <div class="cover cover-empty" style="--hue: <%= (juego.id * 47) % 360 %>" aria-hidden="true"><%= juego.titulo.charAt(0).toUpperCase() %></div>
+<% } %>

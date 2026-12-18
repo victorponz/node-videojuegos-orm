@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<h1>Ranking</h1>
+<p class="muted">Calculado con las bibliotecas de todos los usuarios.</p>
+
+<%
+  // Una función dentro de la plantilla para no repetir tres veces la misma lista
+  const lista = (titulo, juegos, unidad, vacio) => ({ titulo, juegos, unidad, vacio });
+  const rankings = [
+    lista('⭐ Mejor valorados', mejorValorados, '', 'Hacen falta al menos 2 notas por juego.'),
+    lista('⏱️ Más jugados', masJugados, 'h', 'Nadie ha apuntado horas todavía.'),
+    lista('👥 Más populares', masPopulares, 'bibl.', 'Ningún juego está en una biblioteca.'),
+  ];
+%>
+
+<div class="rankings">
+  <% rankings.forEach((r) => { %>
+    <section class="ranking">
+      <h2><%= r.titulo %></h2>
+      <% if (r.juegos.length === 0) { %>
+        <p class="empty"><%= r.vacio %></p>
+      <% } else { %>
+        <ol>
+          <% r.juegos.forEach((j) => { %>
+            <li>
+              <a href="/juegos/<%= j.id %>"><%= j.titulo %></a>
+              <span class="muted"><%= j.valor %> <%= r.unidad %><% if (j.votos) { %> (<%= j.votos %> votos)<% } %></span>
+            </li>
+          <% }) %>
+        </ol>
+      <% } %>
+    </section>
+  <% }) %>
+</div>
+
+<%- include('../partials/footer') %>

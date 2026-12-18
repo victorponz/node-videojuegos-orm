@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+<h1><%= title %></h1>
+<%- include('../partials/errors') %>
+
+<form action="<%= action %>" method="post" class="form" novalidate>
+  <label>
+    Nombre
+    <input type="text" name="nombre" value="<%= genero.nombre ?? '' %>" maxlength="50" required autofocus>
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="/generos" class="btn">Cancelar</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

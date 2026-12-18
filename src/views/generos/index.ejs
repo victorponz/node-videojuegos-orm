@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <h1>Géneros</h1>
+  <a href="/generos/new" class="btn btn-primary">+ Nuevo género</a>
+</div>
+
+<% if (message) { %><p class="alert alert-success"><%= message %></p><% } %>
+<% if (error) { %><p class="alert alert-error"><%= error %></p><% } %>
+
+<% if (generos.length === 0) { %>
+  <p class="empty">Todavía no hay géneros.</p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Juegos</th><th></th></tr></thead>
+    <tbody>
+      <% generos.forEach((g) => { %>
+        <tr>
+          <td><%= g.id %></td>
+          <td><%= g.nombre %></td>
+          <td><a href="/juegos?genero=<%= g.id %>"><%= g.numJuegos %></a></td>
+          <td><div class="actions">
+            <a href="/generos/<%= g.id %>/edit" class="btn">Editar</a>
+            <form action="/generos/<%= g.id %>/delete" method="post"
+                  onsubmit="return confirm('¿Eliminar <%= g.nombre.replace(/'/g, '') %>?')">
+              <button type="submit" class="btn btn-danger">Eliminar</button>
+            </form>
+          </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

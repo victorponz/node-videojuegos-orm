@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+
+<p><a href="/juegos">← Catálogo</a></p>
+
+<% if (message) { %><p class="alert alert-success"><%= message %></p><% } %>
+<% if (error) { %><p class="alert alert-error"><%= error %></p><% } %>
+
+<article class="ficha">
+  <div class="ficha-cover">
+    <%- include('../partials/portada', { juego }) %>
+
+    <% if (isAdmin) { %>
+      <%# Para enviar ficheros el formulario necesita enctype="multipart/form-data" %>
+      <form action="/juegos/<%= juego.id %>/portada" method="post" enctype="multipart/form-data" class="upload">
+        <input type="file" name="portada" accept="image/jpeg,image/png,image/webp,image/gif" required>
+        <button type="submit" class="btn">Subir portada</button>
+      </form>
+    <% } %>
+  </div>
+
+  <div class="ficha-info">
+    <h1><%= juego.titulo %></h1>
+    <p class="muted">
+      <%= juego.genero?.nombre ?? 'Sin género' %><% if (juego.anio) { %> · <%= juego.anio %><% } %>
+    </p>
+    <p class="tags"><% (juego.plataformas ?? []).forEach((p) => { %><a class="tag" href="/juegos?plataforma=<%= p.id %>"><%= p.nombre %></a><% }) %></p>
+
+    <div class="tiles">
+      <div class="tile"><span class="tile-num"><%= juego.notaMedia ?? '—' %></span><span class="muted">nota media</span></div>
+      <div class="tile"><span class="tile-num"><%= juego.numJugadores %></span><span class="muted">en bibliotecas</span></div>
+    </div>
+
+    <% if (juego.descripcion) { %><p class="descripcion"><%= juego.descripcion %></p><% } %>
+
+    <section class="mi-entrada">
+      <h2>En mi biblioteca</h2>
+      <% if (miEntrada) { %>
+        <p>
+          <%- include('../partials/estado', { estado: miEntrada.estado }) %>
+          · Nota: <strong><%= miEntrada.nota ?? '—' %></strong>
+          · <%= miEntrada.horas %> h
+        </p>
+        <a href="/biblioteca/<%= miEntrada.id %>/edit" class="btn">Editar mi entrada</a>
+      <% } else { %>
+        <form action="/biblioteca" method="post" class="inline-form">
+          <input type="hidden" name="juegoId" value="<%= juego.id %>">
+          <select name="estado" aria-label="Estado">
+            <% estados.forEach((e) => { %><option value="<%= e %>"><%= e %></option><% }) %>
+          </select>
+          <button type="submit" class="btn btn-primary">+ Añadir a mi biblioteca</button>
+        </form>
+      <% } %>
+    </section>
+
+    <% if (isAdmin) { %>
+      <div class="actions actions-left">
+        <a href="/juegos/<%= juego.id %>/edit" class="btn">Editar juego</a>
+        <form action="/juegos/<%= juego.id %>/delete" method="post"
+              onsubmit="return confirm('¿Eliminar <%= juego.titulo.replace(/'/g, '') %>? También desaparecerá de todas las bibliotecas.')">
+          <button type="submit" class="btn btn-danger">Eliminar juego</button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+</article>
+
+<section>
+  <h2>Reseñas (<%= juego.resenas.length %>)</h2>
+  <% if (juego.resenas.length === 0) { %>
+    <p class="empty">Nadie ha escrito una reseña todavía.</p>
+  <% } %>
+  <% juego.resenas.forEach((r) => { %>
+    <blockquote class="resena">
+      <p><%= r.resena %></p>
+      <footer class="muted">
+        <strong><%= r.autor %></strong> · <%- include('../partials/estado', { estado: r.estado }) %>
+        · Nota: <%= r.nota ?? '—' %> · <%= r.horas %> h
+      </footer>
+    </blockquote>
+  <% }) %>
+</section>
+
+<%- include('../partials/footer') %>
