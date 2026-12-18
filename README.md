@@ -85,4 +85,4 @@ otros responden 404 (protección frente a IDOR).
 ## Tutorial
 
 `tutorial/content/posts/` contiene el guion paso a paso (Hugo), en 8 fases. Los
-alumnos parten de [https://github.com/victorponz/node-videojuegos-orm-esqueleto](node-videojuegos-orm-esqueleto).
+alumnos parten de [node-videojuegos-orm-esqueleto](https://github.com/victorponz/node-videojuegos-orm-esqueleto).
